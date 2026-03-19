@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGuard AI — Passenger Portal</title>
+    <meta name="description" content="Passenger portal for viewing flight itineraries and responding to travel disruptions in real-time.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css?v=2">
+    <link rel="stylesheet" href="/static/passenger.css?v=2">
+</head>
+<body>
+    <!-- ─── Login Overlay (visible by default) ────── -->
+    <div class="login-overlay show" id="login-overlay">
+        <div class="login-bg-art"></div>
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="login-logo-glow"></div>
+                <span class="login-logo-icon">🛫</span>
+                <h1>TravelGuard <span class="highlight">AI</span></h1>
+                <p class="login-subtitle">Passenger Portal</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="login-username" placeholder="e.g. dinesh" autocomplete="username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" required>
+                    </div>
+                </div>
+                <div class="login-error" id="login-error"></div>
+                <button type="submit" class="btn btn-primary login-btn">
+                    <span>Sign In</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </form>
+            <div class="login-divider"><span>Demo Credentials</span></div>
+            <div class="demo-creds">
+                <span class="demo-cred">dinesh / pass123</span>
+                <span class="demo-cred">priya / pass123</span>
+                <span class="demo-cred">arjun / pass123</span>
+            </div>
+            <a href="/admin" class="login-switch">Airline Admin? Login here →</a>
+        </div>
+    </div>
+
+    <!-- ─── Passenger Dashboard (hidden by default) ── -->
+    <div id="dashboard" class="hidden">
+        <header id="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">🛫</span>
+                    <div>
+                        <h1>TravelGuard <span class="highlight">AI</span></h1>
+                        <p class="tagline">Passenger Portal</p>
+                    </div>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="status-pill" id="agent-status">
+                    <span class="pulse"></span>
+                    <span class="status-text">All Flights On Track</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="user-badge" id="user-badge">👤 Passenger</span>
+                <button class="btn btn-ghost" id="btn-logout" title="Logout">🚪 Logout</button>
+                <div class="ws-indicator" id="ws-status">
+                    <span class="ws-dot"></span>
+                    <span>Live</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ─── Welcome Banner ────────────────────────── -->
+        <section id="welcome-banner">
+            <div class="welcome-content">
+                <h2 id="welcome-name">Welcome back!</h2>
+                <p class="welcome-sub">Your travel is being monitored by our AI agent 24/7</p>
+            </div>
+            <div class="welcome-stats">
+                <div class="mini-stat">
+                    <span class="mini-stat-value" id="stat-flights">0</span>
+                    <span class="mini-stat-label">Flights</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-stat-value" id="stat-trips">0</span>
+                    <span class="mini-stat-label">Active Trips</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-stat-value status-good" id="stat-status">✓</span>
+                    <span class="mini-stat-label">Status</span>
+                </div>
+            </div>
+        </section>
+
+        <main id="passenger-main">
+            <section id="panel-my-itineraries" class="panel">
+                <div class="panel-header">
+                    <h2>✈️ My Itineraries</h2>
+                    <span class="badge" id="itinerary-count">0</span>
+                </div>
+                <div class="panel-body" id="itineraries-list">
+                    <div class="loading-placeholder">Loading your itineraries...</div>
+                </div>
+            </section>
+
+            <section id="panel-my-activity" class="panel">
+                <div class="panel-header">
+                    <h2>🔔 Notifications</h2>
+                    <span class="badge" id="notif-count">0</span>
+                </div>
+                <div class="panel-body" id="passenger-notif-feed">
+                    <div class="empty-state">
+                        <div class="empty-icon">✨</div>
+                        <p>No notifications yet</p>
+                        <p class="subtle">You'll be alerted if any of your flights are disrupted</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ─── Disruption Choice Modal ────────────────── -->
+    <div class="modal-overlay" id="disruption-modal-overlay">
+        <div class="modal disruption-modal">
+            <div class="modal-header disruption-modal-header">
+                <h3>⚠️ Flight Disruption — Action Required</h3>
+            </div>
+            <div class="modal-body" id="disruption-modal-body"></div>
+        </div>
+    </div>
+
+    <script src="/static/passenger.js"></script>
+</body>
+</html>

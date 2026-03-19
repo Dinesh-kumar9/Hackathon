@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGuard AI — Airline Admin Panel</title>
+    <meta name="description" content="Airline admin dashboard for monitoring and managing travel disruptions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+    <!-- ─── Login Overlay (visible by default) ────── -->
+    <div class="login-overlay show" id="login-overlay">
+        <div class="login-bg-art"></div>
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="login-logo-glow"></div>
+                <span class="login-logo-icon">🛫</span>
+                <h1>TravelGuard <span class="highlight">AI</span></h1>
+                <p class="login-subtitle">Airline Admin Panel</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="login-username" placeholder="admin" autocomplete="username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" required>
+                    </div>
+                </div>
+                <div class="login-error" id="login-error"></div>
+                <button type="submit" class="btn btn-primary login-btn">
+                    <span>Sign In</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </form>
+            <div class="login-divider"><span>Demo Credentials</span></div>
+            <div class="demo-creds">
+                <span class="demo-cred">admin / admin123</span>
+            </div>
+            <a href="/passenger" class="login-switch">Passenger? Login here →</a>
+        </div>
+    </div>
+
+    <!-- ─── Dashboard (hidden until login) ─────────── -->
+    <div id="dashboard" class="hidden">
+        <header id="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">🛫</span>
+                    <div>
+                        <h1>TravelGuard <span class="highlight">AI</span></h1>
+                        <p class="tagline">Airline Admin Panel</p>
+                    </div>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="status-pill" id="agent-status">
+                    <span class="pulse"></span>
+                    <span class="status-text">Agent Active — Monitoring</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="user-badge" id="user-badge">👤 Admin</span>
+                <button class="btn btn-ghost" id="btn-reset" title="Reset Demo">↻ Reset</button>
+                <button class="btn btn-ghost" id="btn-logout" title="Logout">🚪 Logout</button>
+                <div class="ws-indicator" id="ws-status">
+                    <span class="ws-dot"></span>
+                    <span>Live</span>
+                </div>
+            </div>
+        </header>
+
+        <section id="stats-bar">
+            <div class="stat-card" id="stat-itineraries">
+                <div class="stat-icon">📋</div>
+                <div class="stat-body">
+                    <span class="stat-value" id="stat-active-itineraries">0</span>
+                    <span class="stat-label">Active Itineraries</span>
+                </div>
+            </div>
+            <div class="stat-card" id="stat-disruptions">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-body">
+                    <span class="stat-value" id="stat-disruptions-count">0</span>
+                    <span class="stat-label">Disruptions Detected</span>
+                </div>
+            </div>
+            <div class="stat-card" id="stat-rebookings">
+                <div class="stat-icon">✅</div>
+                <div class="stat-body">
+                    <span class="stat-value" id="stat-rebookings-count">0</span>
+                    <span class="stat-label">Auto Rebookings</span>
+                </div>
+            </div>
+            <div class="stat-card" id="stat-saved">
+                <div class="stat-icon">💰</div>
+                <div class="stat-body">
+                    <span class="stat-value" id="stat-money-saved">₹0</span>
+                    <span class="stat-label">Money Saved</span>
+                </div>
+            </div>
+        </section>
+
+        <main id="main-content">
+            <section id="panel-itineraries" class="panel">
+                <div class="panel-header">
+                    <h2>📋 All Itineraries</h2>
+                    <span class="badge" id="itinerary-count">0</span>
+                </div>
+                <div class="panel-body" id="itineraries-list">
+                    <div class="loading-placeholder">Loading itineraries...</div>
+                </div>
+            </section>
+
+            <section id="panel-activity" class="panel">
+                <div class="panel-header">
+                    <h2>🤖 Agent Activity</h2>
+                    <span class="badge live-badge">LIVE</span>
+                </div>
+                <div class="panel-body" id="activity-feed">
+                    <div class="empty-state">
+                        <div class="empty-icon">🔍</div>
+                        <p>Agent is monitoring flights...</p>
+                        <p class="subtle">Disruptions will appear here in real-time</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGuard AI — Autonomous Disruption Agent</title>
+    <meta name="description" content="AI-powered autonomous travel disruption management agent that automatically detects, rebooks, and resolves travel disruptions in real-time.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- ─── Header ──────────────────────────────── -->
+    <header id="app-header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">🛫</span>
+                <div>
+                    <h1>TravelGuard <span class="highlight">AI</span></h1>
+                    <p class="tagline">Autonomous Disruption Agent</p>
+                </div>
+            </div>
+        </div>
+        <div class="header-center">
+            <div class="status-pill" id="agent-status">
+                <span class="pulse"></span>
+                <span class="status-text">Agent Active — Monitoring</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="btn btn-ghost" id="btn-reset" title="Reset Demo">
+                ↻ Reset
+            </button>
+            <div class="ws-indicator" id="ws-status">
+                <span class="ws-dot"></span>
+                <span>Live</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ─── Stats Bar ───────────────────────────── -->
+    <section id="stats-bar">
+        <div class="stat-card" id="stat-itineraries">
+            <div class="stat-icon">📋</div>
+            <div class="stat-body">
+                <span class="stat-value" id="stat-active-itineraries">0</span>
+                <span class="stat-label">Active Itineraries</span>
+            </div>
+        </div>
+        <div class="stat-card" id="stat-disruptions">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-body">
+                <span class="stat-value" id="stat-disruptions-count">0</span>
+                <span class="stat-label">Disruptions Detected</span>
+            </div>
+        </div>
+        <div class="stat-card" id="stat-rebookings">
+            <div class="stat-icon">✅</div>
+            <div class="stat-body">
+                <span class="stat-value" id="stat-rebookings-count">0</span>
+                <span class="stat-label">Auto Rebookings</span>
+            </div>
+        </div>
+        <div class="stat-card" id="stat-saved">
+            <div class="stat-icon">💰</div>
+            <div class="stat-body">
+                <span class="stat-value" id="stat-money-saved">₹0</span>
+                <span class="stat-label">Money Saved</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Main Content ────────────────────────── -->
+    <main id="main-content">
+        <!-- Left Panel: Itineraries -->
+        <section id="panel-itineraries" class="panel">
+            <div class="panel-header">
+                <h2>📋 Active Itineraries</h2>
+                <span class="badge" id="itinerary-count">0</span>
+            </div>
+            <div class="panel-body" id="itineraries-list">
+                <div class="loading-placeholder">Loading itineraries...</div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Agent Activity Feed -->
+        <section id="panel-activity" class="panel">
+            <div class="panel-header">
+                <h2>🤖 Agent Activity</h2>
+                <span class="badge live-badge">LIVE</span>
+            </div>
+            <div class="panel-body" id="activity-feed">
+                <div class="empty-state">
+                    <div class="empty-icon">🔍</div>
+                    <p>Agent is monitoring flights...</p>
+                    <p class="subtle">Disruptions will appear here in real-time</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ─── Simulate Disruption Modal ───────────── -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="simulate-modal">
+            <div class="modal-header">
+                <h3>⚡ Simulate Disruption</h3>
+                <button class="modal-close" id="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Select an itinerary to trigger a random disruption:</p>
+                <div id="modal-itinerary-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
